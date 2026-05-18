@@ -1,0 +1,204 @@
+```html
+<!-- Save this as index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Portfolio</title>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial, sans-serif;
+        }
+
+        body{
+            background:#f4f4f4;
+            color:#333;
+        }
+
+        header{
+            background:#0077cc;
+            color:white;
+            padding:20px;
+            text-align:center;
+        }
+
+        nav{
+            background:#005fa3;
+            padding:10px;
+            text-align:center;
+        }
+
+        nav a{
+            color:white;
+            text-decoration:none;
+            margin:15px;
+            font-weight:bold;
+        }
+
+        nav a:hover{
+            color:yellow;
+        }
+
+        section{
+            padding:40px;
+        }
+
+        .about, .projects, .contact{
+            background:white;
+            margin:20px;
+            padding:20px;
+            border-radius:10px;
+            box-shadow:0px 0px 10px rgba(0,0,0,0.1);
+        }
+
+        .project-card{
+            background:#e8f0fe;
+            padding:15px;
+            margin-top:15px;
+            border-radius:8px;
+        }
+
+        button{
+            background:#0077cc;
+            color:white;
+            border:none;
+            padding:10px 20px;
+            margin-top:15px;
+            border-radius:5px;
+            cursor:pointer;
+        }
+
+        button:hover{
+            background:#005fa3;
+        }
+
+        footer{
+            background:#222;
+            color:white;
+            text-align:center;
+            padding:15px;
+            margin-top:20px;
+        }
+
+        input, textarea{
+            width:100%;
+            padding:10px;
+            margin-top:10px;
+            border:1px solid #ccc;
+            border-radius:5px;
+        }
+
+        @media(max-width:768px){
+            section{
+                padding:20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Student Portfolio</h1>
+        <p>Campus Placement Mini Project</p>
+    </header>
+
+    <nav>
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+    <section id="about">
+        <div class="about">
+            <h2>About Me</h2>
+            <br>
+            <p>
+                Hello! I am a Computer Science student interested in
+                Web Development and Programming.
+            </p>
+
+            <br>
+
+            <h3>Skills</h3>
+            <ul>
+                <li>HTML</li>
+                <li>CSS</li>
+                <li>JavaScript</li>
+                <li>Python</li>
+            </ul>
+        </div>
+    </section>
+
+    <section id="projects">
+        <div class="projects">
+            <h2>Projects</h2>
+
+            <div class="project-card">
+                <h3>Online Quiz Application</h3>
+                <p>
+                    A simple quiz app using HTML, CSS and JavaScript.
+                </p>
+            </div>
+
+            <div class="project-card">
+                <h3>To-Do List App</h3>
+                <p>
+                    Task management application with add and delete options.
+                </p>
+            </div>
+
+            <div class="project-card">
+                <h3>Learning Hub Website</h3>
+                <p>
+                    Educational platform frontend for students.
+                </p>
+            </div>
+
+            <button onclick="showMessage()">View More</button>
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="contact">
+            <h2>Contact Me</h2>
+
+            <form onsubmit="submitForm(event)">
+                <input type="text" placeholder="Enter Your Name" required>
+
+                <input type="email" placeholder="Enter Your Email" required>
+
+                <textarea rows="5" placeholder="Enter Message"></textarea>
+
+                <button type="submit">Send Message</button>
+            </form>
+
+            <p id="successMessage"></p>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 Student Portfolio Project</p>
+    </footer>
+
+    <script>
+        function showMessage(){
+            alert("More projects will be added soon!");
+        }
+
+        function submitForm(event){
+            event.preventDefault();
+
+            document.getElementById("successMessage").innerHTML =
+            "Message Sent Successfully!";
+        }
+    </script>
+
+</body>
+</html>
+```
