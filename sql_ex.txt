@@ -1,0 +1,86 @@
+
+
+CREATE DATABASE college_db;
+
+USE college_db;
+
+
+CREATE TABLE students (
+    student_id INT PRIMARY KEY,
+    student_name VARCHAR(50),
+    department VARCHAR(30),
+    year_of_study INT,
+    marks INT
+);
+
+INSERT INTO students VALUES
+(101, 'Rahul', 'CSE', 2, 85),
+(102, 'Sneha', 'ECE', 3, 90),
+(103, 'Kiran', 'IT', 1, 78),
+(104, 'Anjali', 'CSE', 4, 95),
+(105, 'Ravi', 'EEE', 2, 67);
+
+
+SELECT * FROM students;
+
+
+SELECT * FROM students
+WHERE department = 'CSE';
+
+
+SELECT * FROM students
+WHERE marks > 80;
+
+
+UPDATE students
+SET marks = 88
+WHERE student_id = 103;
+
+DELETE FROM students
+WHERE student_id = 105;
+
+
+SELECT * FROM students
+ORDER BY marks DESC
+LIMIT 1;
+
+
+SELECT COUNT(*) AS total_students
+FROM students;
+
+
+
+SELECT AVG(marks) AS average_marks
+FROM students;
+
+CREATE VIEW top_students AS
+SELECT student_name, marks
+FROM students
+WHERE marks > 80;
+
+
+
+SELECT * FROM top_students;
+
+
+
+CREATE TABLE faculty (
+    faculty_id INT PRIMARY KEY,
+    faculty_name VARCHAR(50),
+    department VARCHAR(30)
+);
+
+
+
+INSERT INTO faculty VALUES
+(1, 'Dr. Kumar', 'CSE'),
+(2, 'Dr. Priya', 'ECE'),
+(3, 'Dr. Ramesh', 'IT');
+
+
+SELECT students.student_name,
+       students.department,
+       faculty.faculty_name
+FROM students
+JOIN faculty
+ON students.department = faculty.department;
